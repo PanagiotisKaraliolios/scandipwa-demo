@@ -1,0 +1,185 @@
+/**
+ * ScandiPWA - Progressive Web App for Magento
+ *
+ * Copyright © Scandiweb, Inc. All rights reserved.
+ * See LICENSE for license details.
+ *
+ * @license OSL-3.0 (Open Software License ("OSL") v. 3.0)
+ * @package scandipwa/scandipwa
+ * @link https://github.com/scandipwa/scandipwa
+ */
+
+.CookiePopup {
+    &-Overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(2px);
+        z-index: 500;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    &-Modal {
+        position: fixed;
+        inset-block-start: 50%;
+        inset-inline-start: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        z-index: 501;
+        max-width: 500px;
+        width: calc(100% - 32px);
+        animation: slideUp 0.4s ease-out;
+
+        @include mobile {
+            padding: 30px 20px;
+            max-width: calc(100% - 32px);
+        }
+
+        &:dir(rtl) {
+            transform: translate(50%, -50%);
+        }
+    }
+
+    &-Content-Wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        color: white;
+    }
+
+    &-Icon {
+        font-size: 60px;
+        margin-block-end: 20px;
+        animation: bounce 1s ease-in-out infinite;
+
+        @include mobile {
+            font-size: 48px;
+            margin-block-end: 15px;
+        }
+    }
+
+    &-Title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-block-end: 15px;
+        color: white;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+        @include mobile {
+            font-size: 24px;
+            margin-block-end: 12px;
+        }
+    }
+
+    &-TextContainer {
+        margin-block-end: 25px;
+        width: 100%;
+    }
+
+    &-Content {
+        font-size: 16px;
+        line-height: 1.6;
+        margin-block-end: 15px;
+        color: rgba(255, 255, 255, 0.95);
+
+        @include mobile {
+            font-size: 14px;
+        }
+    }
+
+    &-Link {
+        color: white;
+        text-decoration: underline;
+        font-weight: 600;
+        font-size: 14px;
+        transition: opacity 0.3s ease;
+
+        &:hover {
+            opacity: 0.8;
+        }
+
+        @include mobile {
+            font-size: 13px;
+        }
+    }
+
+    &-CTA {
+        background-color: white;
+        color: #667eea;
+        border: none;
+        border-radius: 50px;
+        padding: 16px 48px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+        @include mobile {
+            padding: 14px 36px;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background-color: #f8f8f8;
+        }
+
+        &:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+@keyframes slideUp:dir(rtl) {
+    from {
+        opacity: 0;
+        transform: translate(50%, -40%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(50%, -50%);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
